@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for You</title>
+    <style>
+        /* CSS: Styling the vibe */
+        body {
+            background-color: #fdf2f8; /* Soft pink background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .stage {
+            display: none; /* Hide all stages by default */
+        }
+
+        .stage.active {
+            display: block; /* Only show the active stage */
+        }
+
+        img {
+            max-width: 200px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        #final-photo img {
+            max-width: 100%;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        h2 { color: #d63384; font-size: 1.5rem; }
+        
+        button {
+            background-color: #ff85a2;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            margin: 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover {
+            background-color: #f75f85;
+            transform: scale(1.05);
+        }
+
+        .no-btn {
+            background-color: #ced4da;
+        }
+
+        .camera-icon {
+            font-size: 50px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .camera-icon:hover { transform: scale(1.2); }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="stage1" class="stage active">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaG50ejRyeXp6OHR0Z3RxeW9oYjR6eXp6OHR0Z3RxeW9oYjR6JnB0PWFjdGl2ZV9mZWVkJmVudGl0eV9pZD0xMjM0NTY3ODk/v6aOebdEGzeWmq6V3V/giphy.gif" alt="Cute Cat">
+            <h2>Hey! I made something for you.<br>Will you see it?</h2>
+            <button onclick="goToStage(3)">YES</button>
+            <button class="no-btn" onclick="goToStage(2)">NO</button>
+        </div>
+
+        <div id="stage2" class="stage">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHpwaG50ejRyeXp6OHR0Z3RxeW9oYjR6eXp6OHR0Z3RxeW9oYjR6JnB0PWFjdGl2ZV9mZWVkJmVudGl0eV9pZD0xMjM0NTY3ODk/3o72F8t9TDi2xVnxOE/giphy.gif" alt="Angry Cat">
+            <h2>HOW DARE YOUUU!</h2>
+            <button onclick="goToStage(1)">BACK</button>
+        </div>
+
+        <div id="stage3" class="stage">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaG50ejRyeXp6OHR0Z3RxeW9oYjR6eXp6OHR0Z3RxeW9oYjR6JnB0PWFjdGl2ZV9mZWVkJmVudGl0eV9pZD0xMjM0NTY3ODk/mlvseq9nOeFX2/giphy.gif" alt="Happy Cat">
+            <p>Hehe! Click below for the surprise!!</p>
+            <button onclick="goToStage(4)">next</button>
+        </div>
+
+        <div id="stage4" class="stage">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaG50ejRyeXp6OHR0Z3RxeW9oYjR6eXp6OHR0Z3RxeW9oYjR6JnB0PWFjdGl2ZV9mZWVkJmVudGl0eV9pZD0xMjM0NTY3ODk/Cmr1kwXagRdkfS3T94/giphy.gif" alt="Gift Cat">
+            <h2>Happy New Year my kuchupuchu!!</h2>
+            <p>Click on the camera to reveal photo!!</p>
+            <div class="camera-icon" onclick="goToStage(5)">📸</div>
+        </div>
+
+        <div id="stage5" class="stage">
+            <div id="final-photo">
+                <img src="us.jpg" alt="Us">
+text=Insert+Your+Photo+Here" alt="Us">
+                <h2 style="margin-top: 15px;">I Love You ❤️</h2>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JS: Handling the navigation
+        function goToStage(stageNumber) {
+            // Hide all stages
+            const stages = document.querySelectorAll('.stage');
+            stages.forEach(stage => stage.classList.remove('active'));
+
+            // Show current stage
+            const currentStage = document.getElementById('stage' + stageNumber);
+            if (currentStage) {
+                currentStage.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
